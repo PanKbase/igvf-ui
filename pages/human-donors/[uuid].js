@@ -5,6 +5,9 @@ import AlternateAccessions from "../../components/alternate-accessions";
 import Attribution from "../../components/attribution";
 import Breadcrumbs from "../../components/breadcrumbs";
 import HumanDonorClinicalDashboard from "../../components/human-donor-clinical-dashboard";
+import HumanDonorPublicSummary, {
+  isPublicDonorView,
+} from "../../components/human-donor-public-summary";
 import { requestOntologyTerms } from "../../lib/common-requests";
 import DocumentTable from "../../components/document-table";
 import { EditableItem } from "../../components/edit";
@@ -46,12 +49,16 @@ export default function HumanDonor({
         </PagePreamble>
         <ObjectPageHeader item={donor} isJsonFormat={isJson} />
         <JsonDisplay item={donor} isJsonFormat={isJson}>
-          <HumanDonorClinicalDashboard
-            item={donor}
-            diabetesStatus={diabetesStatus}
-            otherTissue={otherTissue}
-            humanDonorIdentifiers={donor.human_donor_identifiers ?? []}
-          />
+          {isPublicDonorView(donor) ? (
+            <HumanDonorPublicSummary item={donor} />
+          ) : (
+            <HumanDonorClinicalDashboard
+              item={donor}
+              diabetesStatus={diabetesStatus}
+              otherTissue={otherTissue}
+              humanDonorIdentifiers={donor.human_donor_identifiers ?? []}
+            />
+          )}
           {phenotypicFeatures.length > 0 && (
             <PhenotypicFeatureTable phenotypicFeatures={phenotypicFeatures} />
           )}
