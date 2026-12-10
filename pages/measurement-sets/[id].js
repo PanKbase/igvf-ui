@@ -33,6 +33,7 @@ import buildAttribution from "../../lib/attribution";
 import buildBreadcrumbs from "../../lib/breadcrumbs";
 import {
   requestDocuments,
+  requestDonors,
   requestFiles,
   requestFileSets,
   requestOntologyTerms,
@@ -138,6 +139,7 @@ export default function MeasurementSet({
   relatedMultiomeSets,
   auxiliarySets,
   samples,
+  donors,
   seqspecFiles,
   sequencingPlatforms,
   attribution = null,
@@ -268,8 +270,8 @@ export default function MeasurementSet({
               reportLink={`/multireport/?type=Sample&file_sets.@id=${measurementSet["@id"]}`}
             />
           )}
-          {measurementSet.donors?.length > 0 && (
-            <DonorTable donors={measurementSet.donors} />
+          {donors.length > 0 && (
+            <DonorTable donors={donors} isPublicFieldsOnly />
           )}
           <AssayDetails measurementSet={measurementSet} />
           <MeasurementSetIsletAssayDetails measurementSet={measurementSet} />
@@ -353,6 +355,8 @@ MeasurementSet.propTypes = {
   auxiliarySets: PropTypes.arrayOf(PropTypes.object).isRequired,
   // samples
   samples: PropTypes.arrayOf(PropTypes.object).isRequired,
+  // Donors of the samples, with their public fields
+  donors: PropTypes.arrayOf(PropTypes.object).isRequired,
   // seqspec files associated with `files`
   seqspecFiles: PropTypes.arrayOf(PropTypes.object).isRequired,
   // Sequencing platform objects associated with `files`
@@ -423,6 +427,10 @@ export async function getServerSideProps({ params, req, query }) {
       samples = await requestSamples(samplesPaths, request);
     }
 
+    const donors = measurementSet.donors
+      ? await requestDonors(measurementSet.donors, request)
+      : [];
+
     // Use the files to retrieve all the seqspec files they might link to.
     const seqspecFiles =
       files.length > 0 ? await requestSeqspecFiles(files, request) : [];
@@ -456,6 +464,7 @@ export async function getServerSideProps({ params, req, query }) {
         relatedMultiomeSets,
         auxiliarySets,
         samples,
+        donors,
         seqspecFiles,
         sequencingPlatforms,
         pageContext: { title: measurementSet.accession },
