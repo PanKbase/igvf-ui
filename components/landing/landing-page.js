@@ -63,7 +63,7 @@ export default function LandingPage({ data }) {
         />
       )}
       <LandingWhatsNew notes={getNewestReleaseNotes()} />
-      <LandingDeveloperBand resourceLink={data.resourceLink} />
+      <LandingDeveloperBand />
       <LandingCitation />
     </LandingShell>
   );

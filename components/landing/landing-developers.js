@@ -11,6 +11,8 @@ const CURL_EXAMPLE =
 const DONOR_CURL_EXAMPLE =
   'curl "https://data.pankbase.org/human-donors/<accession>/?format=json"';
 
+const MCP_SERVER_URL = "https://mcp.data.pankbase.org/mcp";
+
 const CARD =
   "flex min-w-0 flex-col gap-[14px] rounded-[6px] border border-l-4 border-pkb-line border-l-pkb bg-white p-[24px]";
 
@@ -52,14 +54,16 @@ CurlExample.propTypes = {
 };
 
 /**
- * Developer block: links to the API, scripts, schema and standards, and two curl examples.
+ * Developer block: links to the API, MCP server, scripts, schema and standards, two curl examples,
+ * and the MCP server URL.
  */
 export function LandingDevelopers() {
   return (
     <div className={CARD}>
       <h2 className="text-[22px] font-bold">For developers</h2>
       <p className="text-[15px]">
-        Everything here is available through the REST API.
+        Everything here is available through the REST API, or from your SI
+        assistant through MCP.
       </p>
       <div className="flex flex-wrap gap-x-[20px] gap-y-[8px] text-[14px]">
         <SmartLink
@@ -67,6 +71,12 @@ export function LandingDevelopers() {
           className={TEXT_LINK}
         >
           API reference
+        </SmartLink>
+        <SmartLink
+          href="https://pankbase.org/mcp-server.html"
+          className={TEXT_LINK}
+        >
+          MCP server
         </SmartLink>
         <SmartLink
           href="https://github.com/PanKbase/PanKbase-data-library-scripts"
@@ -96,15 +106,20 @@ export function LandingDevelopers() {
           copyLabel="Copy donor curl command"
         />
       </div>
+      <div className="flex min-w-0 flex-col gap-[6px]">
+        <p className="text-[13px] text-pkb-muted">
+          Connect an SI assistant (MCP server URL)
+        </p>
+        <CurlExample command={MCP_SERVER_URL} copyLabel="Copy MCP server URL" />
+      </div>
     </div>
   );
 }
 
 /**
- * Documentation block. The optional `resourceLink` adds the Resource analysis sets, which have no
- * tile in Browse by analysis.
+ * Documentation block.
  */
-export function LandingDocumentation({ resourceLink = null }) {
+export function LandingDocumentation() {
   const docs = [
     {
       title: "User guide",
@@ -123,14 +138,6 @@ export function LandingDocumentation({ resourceLink = null }) {
       href: "/profiles/",
     },
   ];
-  if (resourceLink) {
-    docs.push({
-      title: "Resource analysis sets",
-      description: "Metadata tables and reference resources for the library.",
-      href: resourceLink.href,
-    });
-  }
-
   return (
     <div className={CARD}>
       <h2 className="text-[22px] font-bold">Documentation</h2>
@@ -155,29 +162,17 @@ export function LandingDocumentation({ resourceLink = null }) {
   );
 }
 
-LandingDocumentation.propTypes = {
-  resourceLink: PropTypes.shape({
-    href: PropTypes.string.isRequired,
-  }),
-};
-
 /**
  * The developer and documentation blocks side by side on wide screens, stacked on narrow ones.
  */
-export function LandingDeveloperBand({ resourceLink = null }) {
+export function LandingDeveloperBand() {
   return (
     <section className="grid grid-cols-1 gap-[24px] min-[1000px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <LandingDevelopers />
-      <LandingDocumentation resourceLink={resourceLink} />
+      <LandingDocumentation />
     </section>
   );
 }
-
-LandingDeveloperBand.propTypes = {
-  resourceLink: PropTypes.shape({
-    href: PropTypes.string.isRequired,
-  }),
-};
 
 /**
  * Strip pointing people who use the data to the citation and data-use policies.
