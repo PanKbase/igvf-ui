@@ -5,6 +5,7 @@ import { FOCUS_RING, SmartLink, TEXT_LINK } from "./landing-common";
 import { LandingBreadcrumb } from "./landing-shell";
 
 const USER_GUIDE_PATH = "/help/general-help/user-guide/";
+const MCP_SERVER_PATH = "https://pankbase.org/mcp-server.html";
 
 /**
  * Landing page hero: breadcrumb, title, search box, and suggestion chips. The search box is a
@@ -28,7 +29,6 @@ export default function LandingHero({ tryChips }) {
           name="query"
           type="search"
           aria-label="Search the PanKbase Data Library"
-          placeholder="Search donors, assays, genes…"
           autoComplete="off"
           className="box-border h-[56px] w-full min-w-0 rounded-[8px] md:flex-1 border-[1.5px] border-[#7d869c] bg-white px-[18px] text-[16px] text-pkb-ink placeholder:text-pkb-muted focus:border-pkb focus:outline focus:outline-[3px] focus:outline-offset-1 focus:outline-pkb-dark"
         />
@@ -61,6 +61,12 @@ export default function LandingHero({ tryChips }) {
           New here? Read the user guide →
         </SmartLink>
       </div>
+      <p className="text-[14px] text-pkb-muted">
+        You can also ask this library questions from your SI assistant.{" "}
+        <SmartLink href={MCP_SERVER_PATH} className={TEXT_LINK}>
+          Connect with MCP →
+        </SmartLink>
+      </p>
     </section>
   );
 }

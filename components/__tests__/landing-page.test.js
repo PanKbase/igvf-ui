@@ -579,15 +579,33 @@ describe("<LandingPage> developer, documentation and citation blocks", () => {
     expectHref(screen.getByRole("link", { name: "Schema" }), "/profiles/");
   });
 
-  it("lists the Resource analysis sets in Documentation only when there is a Resource link", () => {
-    const { unmount } = render(<LandingPage data={FULL_DATA} />);
-    expectHref(
-      screen.getByRole("link", { name: /Resource analysis sets/ }),
-      FULL_DATA.resourceLink.href
-    );
-    unmount();
+  it("links the MCP server page and copies the MCP server URL exactly", async () => {
+    render(<LandingPage data={FULL_DATA} />);
 
-    render(<LandingPage data={{ ...FULL_DATA, resourceLink: null }} />);
+    const hero = screen.getByRole("region", { name: "Search" });
+    expect(
+      within(hero).getByRole("link", { name: "Connect with MCP →" })
+    ).toHaveAttribute("href", "https://pankbase.org/mcp-server.html");
+    expect(screen.getByRole("link", { name: "MCP server" })).toHaveAttribute(
+      "href",
+      "https://pankbase.org/mcp-server.html"
+    );
+
+    expect(
+      screen.getByText("https://mcp.data.pankbase.org/mcp")
+    ).toBeInTheDocument();
+    await act(async () => {
+      fireEvent.click(
+        screen.getByRole("button", { name: "Copy MCP server URL" })
+      );
+    });
+    expect(navigator.clipboard.writeText).toHaveBeenLastCalledWith(
+      "https://mcp.data.pankbase.org/mcp"
+    );
+  });
+
+  it("does not list the Resource analysis sets in Documentation", () => {
+    render(<LandingPage data={FULL_DATA} />);
     expect(
       screen.queryByRole("link", { name: /Resource analysis sets/ })
     ).not.toBeInTheDocument();
