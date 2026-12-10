@@ -31,6 +31,7 @@ import buildAttribution from "../../lib/attribution";
 import buildBreadcrumbs from "../../lib/breadcrumbs";
 import {
   requestDocuments,
+  requestDonors,
   requestFileSets,
   requestFiles,
 } from "../../lib/common-requests";
@@ -96,6 +97,7 @@ AnalysisSetIsletNormalization.propTypes = {
 export default function AnalysisSet({
   analysisSet,
   documents = [],
+  donors = [],
   files = [],
   fileFileSets = [],
   derivedFromFiles = [],
@@ -263,8 +265,8 @@ export default function AnalysisSet({
             />
           )}
 
-          {analysisSet.donors?.length > 0 && (
-            <DonorTable donors={analysisSet.donors} />
+          {donors.length > 0 && (
+            <DonorTable donors={donors} isPublicFieldsOnly />
           )}
 
           {/* Temporarily disabled Input File Sets to debug 500 error
@@ -326,6 +328,8 @@ AnalysisSet.propTypes = {
   constructLibrarySets: PropTypes.arrayOf(PropTypes.object).isRequired,
   // Documents associated with this analysis set
   documents: PropTypes.arrayOf(PropTypes.object).isRequired,
+  // Donors of the samples, with their public fields
+  donors: PropTypes.arrayOf(PropTypes.object),
   // Attribution for this analysis set
   attribution: PropTypes.object,
   // Is the format JSON?
@@ -351,6 +355,10 @@ export async function getServerSideProps({ params, req, query }) {
     if (FetchRequest.isResponseSuccess(analysisSet)) {
       const documents = analysisSet.documents
         ? await requestDocuments(analysisSet.documents, request)
+        : [];
+
+      const donors = analysisSet.donors
+        ? await requestDonors(analysisSet.donors, request)
         : [];
 
       const filePaths = (analysisSet.files || [])
@@ -565,6 +573,7 @@ export async function getServerSideProps({ params, req, query }) {
         props: {
           analysisSet,
           documents,
+          donors,
           files,
           fileFileSets,
           derivedFromFiles,

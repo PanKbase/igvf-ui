@@ -68,14 +68,41 @@ const columns = [
 ];
 
 /**
- * Display the given donors in a table.
- * Includes A1 embedded clinical fields when present on biosample donor embeds.
+ * Columns for the donor fields anyone can see, signed in or not.
  */
-export default function DonorTable({ donors, title = "Donors" }) {
+const publicColumns = [
+  columns[0],
+  {
+    id: "center_donor_id",
+    title: "Program Donor ID",
+  },
+  {
+    id: "collections",
+    title: "Collection",
+    display: ({ source }) => source.collections?.join(", ") || "",
+    sorter: (item) => item.collections?.join(", ") || "",
+  },
+];
+
+/**
+ * Display the given donors in a table.
+ * Includes A1 embedded clinical fields when present on biosample donor embeds, or only the public
+ * donor fields when `isPublicFieldsOnly` is set.
+ */
+export default function DonorTable({
+  donors,
+  title = "Donors",
+  isPublicFieldsOnly = false,
+}) {
   return (
     <>
       <DataAreaTitle>{title}</DataAreaTitle>
-      <SortableGrid data={donors} columns={columns} pager={{}} keyProp="@id" />
+      <SortableGrid
+        data={donors}
+        columns={isPublicFieldsOnly ? publicColumns : columns}
+        pager={{}}
+        keyProp="@id"
+      />
     </>
   );
 }
@@ -85,4 +112,6 @@ DonorTable.propTypes = {
   donors: PropTypes.arrayOf(PropTypes.object).isRequired,
   // Optional title to display if not "Donors"
   title: PropTypes.string,
+  // True to show only the public donor fields: accession, program donor ID and collection
+  isPublicFieldsOnly: PropTypes.bool,
 };

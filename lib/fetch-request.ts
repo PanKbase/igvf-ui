@@ -424,11 +424,14 @@ export default class FetchRequest {
    * objects, or a single error value.
    * @param {Array<string>} paths Path of each object to request
    * @param {Array<string>} fields Properties of each object to retrieve
+   * @param {Array<string>} types Object types to search; needed for types that untyped searches
+   *   leave out, such as human donors for anonymous users
    * @returns {Promise<Result<Array<DataProviderObject>, ErrorObject>>} Array of requested objects
    */
   async getMultipleObjectsBulk(
     paths: Array<string>,
-    fields: Array<string>
+    fields: Array<string>,
+    types: Array<string> = []
   ): Promise<Result<Array<DataProviderObject>, ErrorObject>> {
     logRequest("getMultipleObjectsBulk", `[${paths.join(", ")}]`);
 
@@ -436,8 +439,11 @@ export default class FetchRequest {
       return ok([]);
     }
 
-    // Generate the query string for the needed fields of each object.
-    const fieldQuery = fields.map((field) => `field=${field}`).join("&");
+    // Generate the query string for the types to search and the needed fields of each object.
+    const fieldQuery = [
+      ...types.map((type) => `type=${type}`),
+      ...fields.map((field) => `field=${field}`),
+    ].join("&");
 
     // Break the paths into groups of MAX_PATH_GROUP_SIZE, each group mapping to a data-provider
     // request. This reduces the lengths of the query strings to fit within the data provider's

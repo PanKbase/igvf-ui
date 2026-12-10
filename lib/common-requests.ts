@@ -246,13 +246,20 @@ export async function requestDonors(
     return [];
   }
   return (
-    await request.getMultipleObjectsBulk(normalizedPaths, [
-      "accession",
-      "aliases",
-      "gender",
-      "status",
-      "taxa",
-    ])
+    await request.getMultipleObjectsBulk(
+      normalizedPaths,
+      [
+        "accession",
+        "aliases",
+        "center_donor_id",
+        "collections",
+        "gender",
+        "status",
+        "taxa",
+      ],
+      // Untyped searches leave out human donors for anonymous users
+      ["Donor"]
+    )
   ).unwrap_or([]);
 }
 

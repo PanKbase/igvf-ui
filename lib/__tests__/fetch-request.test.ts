@@ -630,6 +630,25 @@ describe("Test getMultipleObjectsBulk()", () => {
     expect(labItems.unwrap()).toHaveLength(100);
   });
 
+  it("adds the requested types to the search query", async () => {
+    window.fetch = jest.fn().mockImplementation(() =>
+      Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({ "@graph": [], "@type": ["Search"] }),
+      })
+    );
+
+    const request = new FetchRequest();
+    await request.getMultipleObjectsBulk(
+      ["/human-donors/PKBDO6190OSXB/"],
+      ["accession"],
+      ["Donor"]
+    );
+    expect((window.fetch as jest.Mock).mock.calls[0][0]).toContain(
+      "/search/?type=Donor&field=accession&@id=/human-donors/PKBDO6190OSXB/&limit=1"
+    );
+  });
+
   it("retrieves no items from an empty array", async () => {
     // Make sure passing an empty array returns an empty array.
     const request = new FetchRequest({ session: { _csfrt_: "mocktoken" } });
