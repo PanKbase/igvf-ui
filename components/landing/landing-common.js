@@ -7,6 +7,7 @@ import PropTypes from "prop-types";
  */
 export const LANDING_PATH = "/";
 export const FEATURED_PATH = "/featured/";
+export const RELEASES_PATH = "/data-releases/";
 
 /**
  * Visible focus indicator shared by every interactive element on the landing pages. The dark teal

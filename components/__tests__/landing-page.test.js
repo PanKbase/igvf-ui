@@ -3,6 +3,7 @@ import "../__mocks__/navigator";
 import FeaturedPage from "../landing/featured-page";
 import LandingPage from "../landing/landing-page";
 import LandingWhatsNew from "../landing/landing-whats-new";
+import ReleasesPage from "../landing/releases-page";
 import {
   FEATURED_DATASETS,
   LANDING_FEATURED_COUNT,
@@ -252,8 +253,12 @@ describe("<LandingPage> What's new", () => {
       "2026-09",
     ]);
 
-    // One link per card, wrapping the date, title and summary.
-    expect(within(section).getAllByRole("link")).toHaveLength(3);
+    // One link per card, wrapping the date, title and summary, plus the All releases link.
+    expect(within(section).getAllByRole("link")).toHaveLength(4);
+    expectHref(
+      within(section).getByRole("link", { name: "All releases →" }),
+      "/data-releases/"
+    );
     WHATS_NEW.slice(0, 3).forEach((note, index) => {
       const link = within(items[index]).getByRole("link");
       expectHref(link, note.href);
@@ -376,7 +381,8 @@ describe("<LandingPage> layout polish", () => {
 
     const section = screen.getByRole("region", { name: "What's new" });
     within(section)
-      .getAllByRole("link")
+      .getAllByRole("listitem")
+      .map((item) => within(item).getByRole("link"))
       .forEach((card) => {
         expect(card).toHaveClass("h-full", "flex", "flex-col");
         expect(card.firstElementChild.tagName).toBe("TIME");
@@ -541,6 +547,47 @@ describe("featured datasets on the landing page and the Featured page", () => {
       .getAllByTestId("featured-card")
       .map((card) => within(card).getByRole("heading").textContent);
     expect(featuredTitles.slice(0, 4)).toEqual(landingTitles);
+  });
+});
+
+describe("<ReleasesPage>", () => {
+  it("lists every release note, newest first, including ones the landing page drops", () => {
+    render(<ReleasesPage />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Data releases" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: `All ${WHATS_NEW.length} releases`,
+      })
+    ).toBeInTheDocument();
+
+    const section = screen.getByRole("region", { name: /releases$/ });
+    const items = within(section).getAllByRole("listitem");
+    expect(items).toHaveLength(WHATS_NEW.length);
+    const dates = items.map((item) => item.querySelector("time").dateTime);
+    expect(dates).toEqual([...dates].sort().reverse());
+    expect(
+      within(section).getByRole("link", {
+        name: /Dynamic perifusion traits for 413 donors/,
+      })
+    ).toBeInTheDocument();
+  });
+
+  it("links the Data releases page back to the Data Library", () => {
+    render(<ReleasesPage />);
+
+    expectHref(
+      screen.getByRole("link", { name: "← Back to Data Library" }),
+      "/"
+    );
+    const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(within(breadcrumb).getByText("Data releases")).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
   });
 });
 

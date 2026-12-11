@@ -7,10 +7,10 @@ import {
 describe("featured datasets config", () => {
   it("has the 7 cards from the spec, in order", () => {
     expect(FEATURED_DATASETS.map((d) => d.title)).toEqual([
-      "Islet dynamic perifusion",
-      "Pancreatic islet scRNA-seq",
       "Gene programs",
       "Differential gene expression",
+      "Islet dynamic perifusion",
+      "Pancreatic islet scRNA-seq",
       "Pancreatic islet snATAC-seq",
       "Cell-type peaks from snATAC-seq",
       "cRE\u2013target gene links",

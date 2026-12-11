@@ -23,7 +23,7 @@ export const WHATS_NEW: ReadonlyArray<ReleaseNote> = [
     date: "2026-12",
     title: "Gene programs for 10 islet cell types",
     summary:
-      "iNMF gene program loadings, annotations and cell factor scores from the islet scRNA-seq map.",
+      "iNMF gene program loadings, annotations and cell factor scores from islet scRNA-seq map v3-5.",
     href: "/search/?type=AnalysisSet&annotation_category=Gene+programs",
   },
   {
