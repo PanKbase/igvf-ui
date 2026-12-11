@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import { pkbMenu } from "../lib/pkbMenu";
 
 const SOCIAL_LINKS = [
@@ -16,7 +15,7 @@ const SOCIAL_LINKS = [
     alt: "Bluesky",
   },
   {
-    href: "https://www.linkedin.com/groups/13199008/",
+    href: "https://www.linkedin.com/groups/13353195/",
     title: "LinkedIn",
     src: "https://hugeampkpncms.org/sites/default/files/images/logos/external/linkedin-black.svg",
     alt: "LinkedIn",
@@ -84,13 +83,13 @@ export default function PkbFooter() {
       </div>
 
       <div className="f-row" style={{ gap: "20px" }}>
-        <Link href="/">
+        <a href="https://pankbase.org/">
           <img
             style={{ height: "37px" }}
             src={PANKBASE_LOGO_URL}
             alt="PanKbase Logo"
           />
-        </Link>
+        </a>
         <div>
           Supported by <strong>National Institutes of Health (NIH)</strong>{" "}
           grants <strong>U24 DK138515</strong>, <strong>U24 DK138512</strong>
