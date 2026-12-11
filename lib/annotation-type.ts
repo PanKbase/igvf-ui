@@ -20,7 +20,7 @@ export const ANNOTATION_TYPE_TITLES: Readonly<Record<string, string>> = {
   credible_set_ld: "LD among SNPs within a credible set",
   cell_cell_communication: "Cell-cell communication analysis results",
   cell_states: "Cell states analysis results",
-  gene_programs: "Gene program loadings and annotations",
+  gene_programs: "Gene programs",
   unclear: "Not classifiable from description and assay title",
 };
 

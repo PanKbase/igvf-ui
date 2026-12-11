@@ -8,9 +8,7 @@ describe("annotation-type helpers", () => {
     expect(getAnnotationTypeTitle("sample_scrnaseq")).toBe(
       "Per-sample processed islet scRNA-seq"
     );
-    expect(getAnnotationTypeTitle("gene_programs")).toBe(
-      "Gene program loadings and annotations"
-    );
+    expect(getAnnotationTypeTitle("gene_programs")).toBe("Gene programs");
     expect(getAnnotationTypeTitle("unclear")).toBe(
       "Not classifiable from description and assay title"
     );
