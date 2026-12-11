@@ -64,8 +64,8 @@ describe("getNewestReleaseNotes", () => {
 });
 
 describe("WHATS_NEW config", () => {
-  it("has exactly four entries with valid months", () => {
-    expect(WHATS_NEW).toHaveLength(4);
+  it("has exactly seven entries with valid months", () => {
+    expect(WHATS_NEW).toHaveLength(7);
     WHATS_NEW.forEach((entry) => {
       expect(entry.date).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
     });

@@ -47,6 +47,27 @@ export const WHATS_NEW: ReadonlyArray<ReleaseNote> = [
       "Insulin and glucagon secretion measures from dynamic islet perifusion, in one table.",
     href: "/analysis-sets/PKBDS9874MXRB/",
   },
+  {
+    date: "2025-10",
+    title: "Cell-type peaks from snATAC-seq for 12 islet cell types",
+    summary:
+      "Peak calls and read counts from single-nucleus ATAC-seq, one set per cell type.",
+    href: "/search/?type=AnalysisSet&query=Peak+counts&file_set_type=principal+analysis",
+  },
+  {
+    date: "2025-06",
+    title: "Pancreatic islet scRNA-seq reference map",
+    summary:
+      "Cell type-specific gene expression from 191 scRNA-seq samples (140 donors) from HPAP, IIDP and Prodo.",
+    href: "/analysis-sets/PKBDS1349YHGQ/",
+  },
+  {
+    date: "2025-01",
+    title: "Pancreatic islet snATAC-seq reference map",
+    summary:
+      "Cell type-specific chromatin accessibility from 97,659 cells from 41 HPAP donors.",
+    href: "/analysis-sets/PKBDS0470WCHR/",
+  },
 ];
 
 /**
