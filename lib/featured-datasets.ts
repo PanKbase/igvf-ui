@@ -72,9 +72,9 @@ export const FEATURED_DATASETS: ReadonlyArray<FeaturedDataset> = [
     category: "Gene expression",
     title: "Pancreatic islet scRNA-seq",
     description: "Integrated single-cell RNA-seq atlas of human islets.",
-    downloadUrl: `${S3}/analysis_resources/single_cell_objects/02072026_scRNA_v3.4.rds`,
+    downloadUrl: `${S3}/analysis_resources/single_cell_objects/PanKbase_scRNA_v3.5.rds`,
     detailsUrl: `${DATA_LIBRARY}/analysis-sets/PKBDS1349YHGQ/`,
-    visualizeUrl: `${PANKBASE}/single-cell.html?datasetId=islet_of_Langerhans_scRNA_v3-4`,
+    visualizeUrl: `${PANKBASE}/single-cell.html?datasetId=islet_of_Langerhans_scRNA_v3-5`,
     visualizeTool: "Integrated Cell Browser",
   },
   {
