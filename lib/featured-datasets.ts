@@ -38,6 +38,25 @@ const PANKBASE = "https://pankbase.org";
 
 export const FEATURED_DATASETS: ReadonlyArray<FeaturedDataset> = [
   {
+    id: "gene-programs",
+    category: "Gene programs",
+    title: "Gene programs",
+    description: "Gene programs inferred with iNMF across islet cell types.",
+    detailsUrl: `${DATA_LIBRARY}/search/?type=AnalysisSet&annotation_category=Gene+programs`,
+    visualizeUrl: `${PANKBASE}/cell-states.html`,
+    visualizeTool: "Cell State Browser",
+  },
+  {
+    id: "differential-gene-expression",
+    category: "Differential expression",
+    title: "Differential gene expression",
+    description:
+      "T1D vs. control, age and sex comparisons across islet cell types.",
+    detailsUrl: `${DATA_LIBRARY}/search/?type=AnalysisSet&annotation_category=Differential+expression`,
+    visualizeUrl: `${PANKBASE}/diff-exp.html`,
+    visualizeTool: "DGE Browser",
+  },
+  {
     id: "islet-dynamic-perifusion",
     category: "Islet function",
     title: "Islet dynamic perifusion",
@@ -87,15 +106,6 @@ export const FEATURED_DATASETS: ReadonlyArray<FeaturedDataset> = [
     detailsUrl: `${DATA_LIBRARY}/search/?type=AnalysisSet&annotation_type=cre_target_links`,
     visualizeUrl: `${PANKBASE}/atacseq.html`,
     visualizeTool: "Genome Browser",
-  },
-  {
-    id: "differential-gene-expression",
-    category: "Differential expression",
-    title: "Differential gene expression",
-    description: "Disease-status comparisons across islet cell types.",
-    detailsUrl: `${DATA_LIBRARY}/search/?type=AnalysisSet&file_set_type=principal+analysis&annotation_category=Differential+expression&de_comparison_class=disease_status`,
-    visualizeUrl: `${PANKBASE}/diff-exp.html`,
-    visualizeTool: "DGE Browser",
   },
 ];
 

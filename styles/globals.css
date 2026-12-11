@@ -1164,6 +1164,10 @@ tr.downregulated {
   flex-direction: column;
 }
 
+.pkb-footer .menu-item {
+  font-weight: 600;
+}
+
 .pkb-footer .submenu {
   display: flex;
   flex-direction: column;

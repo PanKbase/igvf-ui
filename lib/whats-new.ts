@@ -20,6 +20,13 @@ export const WHATS_NEW_COUNT = 3;
 /** Release notes, in any order; the page sorts them. Each card links to its `href`. */
 export const WHATS_NEW: ReadonlyArray<ReleaseNote> = [
   {
+    date: "2026-12",
+    title: "Gene programs for 10 islet cell types",
+    summary:
+      "iNMF gene program loadings, annotations and cell factor scores from islet scRNA-seq map v3-5.",
+    href: "/search/?type=AnalysisSet&annotation_category=Gene+programs",
+  },
+  {
     date: "2026-10",
     title: "Gene expression associated with donor age and sex",
     summary:

@@ -42,6 +42,12 @@ module.exports = {
         destination: "/",
         permanent: false,
       },
+      // The old /browse page was removed in favor of the landing page
+      {
+        source: "/browse/",
+        destination: "/",
+        permanent: false,
+      },
     ];
   },
 };
