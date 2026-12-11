@@ -235,8 +235,8 @@ describe("<FeaturedGrid> with the real config", () => {
   it("renders one card per dataset, as a list", () => {
     render(<FeaturedGrid datasets={FEATURED_DATASETS} />);
 
-    expect(screen.getAllByTestId("featured-card")).toHaveLength(6);
-    expect(screen.getAllByRole("listitem")).toHaveLength(6);
+    expect(screen.getAllByTestId("featured-card")).toHaveLength(7);
+    expect(screen.getAllByRole("listitem")).toHaveLength(7);
   });
 
   it("renders each card with exactly the buttons its config has", () => {
