@@ -244,12 +244,12 @@ describe("<LandingPage> What's new", () => {
     const items = within(section).getAllByRole("listitem");
     expect(items).toHaveLength(3);
     expect(items.map((item) => item.querySelector("time").textContent)).toEqual(
-      ["Oct 2026", "Sep 2026", "May 2026"]
+      ["Dec 2026", "Oct 2026", "Sep 2026"]
     );
     expect(items.map((item) => item.querySelector("time").dateTime)).toEqual([
+      "2026-12",
       "2026-10",
       "2026-09",
-      "2026-05",
     ]);
 
     // One link per card, wrapping the date, title and summary.
@@ -494,15 +494,15 @@ describe("featured datasets on the landing page and the Featured page", () => {
     );
   });
 
-  it("shows all six cards on the Featured datasets page", () => {
+  it("shows all seven cards on the Featured datasets page", () => {
     render(<FeaturedPage />);
 
-    expect(screen.getAllByTestId("featured-card")).toHaveLength(6);
+    expect(screen.getAllByTestId("featured-card")).toHaveLength(7);
     expect(
       screen.getByRole("heading", { level: 1, name: "Featured datasets" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "All 6 datasets" })
+      screen.getByRole("heading", { level: 2, name: "All 7 datasets" })
     ).toBeInTheDocument();
     expect(
       screen.getByText(
