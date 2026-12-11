@@ -18,6 +18,9 @@ export const ANNOTATION_TYPE_TITLES: Readonly<Record<string, string>> = {
   qtl_colocalization: "GWAS and eQTL colocalization results",
   qtl_summary_statistics: "QTL variant summary statistics",
   credible_set_ld: "LD among SNPs within a credible set",
+  cell_cell_communication: "Cell-cell communication analysis results",
+  cell_states: "Cell states analysis results",
+  gene_programs: "Gene programs",
   unclear: "Not classifiable from description and assay title",
 };
 
